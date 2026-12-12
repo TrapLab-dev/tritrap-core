@@ -59,6 +59,7 @@ Current public runtime documentation:
 - [Execution Modes](docs/execution_modes.md) - latency, assurance, and evidence tradeoffs
 - [Controlled Validation Backbone](docs/controlled_validation_backbone.md) - public-safe validation cases and evidence classes
 - [Proof Slice Example](docs/proof_slice_example.md) - synthetic governed-run example
+- [AI Change Review Example](docs/ai_change_review_example.md) - four recorded test cases of governed review for AI-written changes
 - [Claim Boundary](docs/claim_boundary.md) - public claims, non-claims, and withheld material
 - [Claim-to-Evidence Matrix](docs/claim_to_evidence_matrix.md) - mapping claims to evidence classes
 - [Limitations](docs/limitations.md) - known limits and failure conditions
@@ -115,6 +116,7 @@ tritrap-core/
 │  ├─ execution_modes.md
 │  ├─ controlled_validation_backbone.md
 │  ├─ proof_slice_example.md
+│  ├─ ai_change_review_example.md
 │  ├─ claim_boundary.md
 │  ├─ claim_to_evidence_matrix.md
 │  ├─ limitations.md

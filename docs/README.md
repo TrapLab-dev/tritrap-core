@@ -40,6 +40,7 @@ The public repo is intended to be reviewable without exposing private deployment
 - [Execution Modes](execution_modes.md) - speed, assurance, and audit tradeoffs
 - [Controlled Validation Backbone](controlled_validation_backbone.md) - public-safe validation cases and evidence classes
 - [Proof Slice Example](proof_slice_example.md) - synthetic governed-run example
+- [AI Change Review Example](ai_change_review_example.md) - four recorded test cases of governed review for AI-written changes
 - [Runtime Maturity Matrix](runtime_maturity_matrix.md) - public-safe maturity summary
 - [Public Roadmap](public_roadmap.md) - public-safe documentation and review direction
 
