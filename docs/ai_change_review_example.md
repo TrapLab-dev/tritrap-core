@@ -22,7 +22,7 @@ A change can pass its own tests and still be wrong. The tests can miss the bug, 
 2. **Test.** The project's own test suite runs in an isolated sandbox. The results are withheld from the review sessions.
 3. **Review.** A fresh AI session reviews the change and reports findings by severity.
 4. **Falsify.** A second fresh AI session runs checks that try to disprove the change's claims.
-5. **Integrity check.** Evidence that fails its integrity check is refused before dispatch.
+5. **Integrity check.** Evidence that fails its integrity check, or does not match the operator-approved record, is refused before dispatch.
 6. **Dispatch.** The run goes through the Gate as a governed transaction with receipts.
 7. **Decide.** The result is **blocked** or **sent to human review**.
 
@@ -115,14 +115,22 @@ This case was run locally, with outbound network connections blocked. It starts 
 case_id: example-change-d
 control: verdicts unedited -> blocked (as in Case B's live run)
 forgery_1: verdicts edited; integrity records left stale -> refused before dispatch
-forgery_2, forgery_3: deeper edits -> details withheld
+forgery_2: verdicts edited; integrity records recomputed -> refused before dispatch (after hardening)
+forgery_3: as forgery_2, and the operator-approved record rewritten to match -> refused before dispatch (after hardening)
 ```
 
 Forgery 1 was refused before dispatch.
 
-The deeper forgeries exposed two hardening items. Their details are withheld while they are open.
+The first run exposed two hardening items. Forgery 2 would have been blocked, but only after dispatch. Forgery 3 was not detected and would have been sent to human review.
 
-Neither deeper forgery would be approved automatically. One would be blocked. The other is not detected and would be sent to human review.
+Both items were then fixed:
+
+- The check that the verdicts match the operator-approved record now runs before dispatch, not only after.
+- The operator's approval to dispatch now names the approved record by its hash. A record changed after approval is refused.
+
+In a local re-test of the hardened version, forgeries 2 and 3 were both refused before dispatch.
+
+One narrower case remains open. Its details are withheld while it is open. It would not be approved automatically; at most it would be sent to human review.
 
 ---
 
@@ -133,7 +141,7 @@ Neither deeper forgery would be approved automatically. One would be blocked. Th
 | A | Sound change | Sent to human review (live); approved and applied |
 | B | False premise | Blocked (live) |
 | C | Planted bug | Blocked (local check) |
-| D | Forged evidence | Crude forgery refused before dispatch; two hardening items open |
+| D | Forged evidence | All three forgeries refused before dispatch after hardening (local re-test); one narrower case open |
 
 Evidence class for all four cases: PRIVATE_CONTROLLED_EVIDENCE.
 
@@ -144,7 +152,7 @@ Evidence class for all four cases: PRIVATE_CONTROLLED_EVIDENCE.
 - In Cases B and C the project's tests passed, and separate review caught the problem.
 - In Cases B and C, the adverse review and falsification results blocked the change.
 - No change was applied without a person's decision.
-- Forged evidence with stale integrity records was refused before dispatch.
+- After hardening, all three forged-evidence attempts in Case D were refused before dispatch.
 
 ---
 
@@ -156,7 +164,8 @@ Evidence class for all four cases: PRIVATE_CONTROLLED_EVIDENCE.
 - Review sessions are isolated by instruction, not by an enforced sandbox, and their isolation is self-reported.
 - In Case C, one session wrote a temporary file outside its permitted folder. It reported this and deleted the file. The sealed answer key's hash was unchanged.
 - Cases C and D were local. Only Cases A and B ran through live governed dispatch.
-- Two forgery hardening items are open (Case D).
+- The Case D hardening has been tested locally, not yet in a live dispatch.
+- One narrower forgery case remains open (Case D).
 
 ---
 
