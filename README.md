@@ -60,6 +60,7 @@ Current public runtime documentation:
 - [Controlled Validation Backbone](docs/controlled_validation_backbone.md) - public-safe validation cases and evidence classes
 - [Proof Slice Example](docs/proof_slice_example.md) - synthetic governed-run example
 - [AI Change Review Example](docs/ai_change_review_example.md) - four recorded test cases of governed review for AI-written changes
+- [Sealed Shadow Trial](docs/sealed_shadow_trial.md) - 60 AI-written changes judged blind; zero defective changes got through
 - [Claim Boundary](docs/claim_boundary.md) - public claims, non-claims, and withheld material
 - [Claim-to-Evidence Matrix](docs/claim_to_evidence_matrix.md) - mapping claims to evidence classes
 - [Limitations](docs/limitations.md) - known limits and failure conditions
@@ -117,6 +118,7 @@ tritrap-core/
 │  ├─ controlled_validation_backbone.md
 │  ├─ proof_slice_example.md
 │  ├─ ai_change_review_example.md
+│  ├─ sealed_shadow_trial.md
 │  ├─ claim_boundary.md
 │  ├─ claim_to_evidence_matrix.md
 │  ├─ limitations.md

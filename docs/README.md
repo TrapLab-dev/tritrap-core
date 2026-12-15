@@ -41,6 +41,7 @@ The public repo is intended to be reviewable without exposing private deployment
 - [Controlled Validation Backbone](controlled_validation_backbone.md) - public-safe validation cases and evidence classes
 - [Proof Slice Example](proof_slice_example.md) - synthetic governed-run example
 - [AI Change Review Example](ai_change_review_example.md) - four recorded test cases of governed review for AI-written changes
+- [Sealed Shadow Trial](sealed_shadow_trial.md) - 60 AI-written changes judged blind; zero defective changes got through
 - [Runtime Maturity Matrix](runtime_maturity_matrix.md) - public-safe maturity summary
 - [Public Roadmap](public_roadmap.md) - public-safe documentation and review direction
 
